@@ -47,6 +47,10 @@ computeProfiles <- function (sce,
         matrix_flag <- FALSE
     }
     
+    if(is.factor(group)){
+        group <- as.vector(group)
+    }
+    
     if(is.vector(group)) {
         # define multi-sample groups 
         M_sub <- M[,which(group %in% names(table(group))[which(table(group) > 1)])]
